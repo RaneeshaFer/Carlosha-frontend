@@ -34,8 +34,7 @@ const Work = () => {
           ))}
         </div>
       </section>
-
-      {/* CSS */}
+{/* CSS */}
       <style>{`
         .services, .work, .about, .contact {
           padding: 80px 20px;
@@ -110,5 +109,4 @@ const Work = () => {
     </>
   );
 };
-
 export default Work;
