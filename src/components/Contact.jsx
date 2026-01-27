@@ -64,7 +64,7 @@ const Contact = () => {
         .contact-container { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; align-items: flex-start; }
         .contact-text { flex: 1; min-width: 280px; }
         .contact-text h2 { font-size: 2.5rem; color: #12054d; margin-bottom: 10px; }
-        .contact-text p { font-size: 1.2rem; color: #06041ae5; }
+        .contact-text p { font-size: 1.3rem; color: #06041ae5; font-weight: 500; margin-bottom: 40px; }
         .contact-form { flex: 1.2; min-width: 320px; background: white; padding: 30px; border-radius: 12px; box-shadow: 0px 8px 20px rgba(0,0,0,0.1); }
         .form-row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
         .form-row.full-width { flex-direction: column; }

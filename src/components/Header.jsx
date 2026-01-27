@@ -1,24 +1,17 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
 
 const Header = () => {
-  const [hoverLink, setHoverLink] = useState(null);
-  const [hoverBtn, setHoverBtn] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  /* GLOBAL BODY STYLES + SMOOTH SCROLL */
   useEffect(() => {
-    document.body.style.margin = "0";
-    document.body.style.fontFamily = "'Poppins', sans-serif";
-
-    document.body.style.lineHeight = "1.6";
-    document.body.style.color = "#333";
-    document.body.style.minHeight = "100vh";
-    document.body.style.background =
-      "linear-gradient(270deg, #e3baff, #b9d3ff, #f3caef)";
-    document.body.style.backgroundSize = "600% 600%";
-    document.body.style.animation = "gradientBG 20s ease infinite";
-
-    document.documentElement.style.scrollBehavior = "smooth";
+    const checkScreen = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
   const navItems = [
@@ -30,69 +23,79 @@ const Header = () => {
 
   return (
     <>
-      {/* KEYFRAMES */}
-      <style>
-        {`
-          @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-          }
-        `}
-      </style>
-
       <header style={styles.header}>
-        {/* LOGO */}
-        <div>
-          <img
-            src="/assets/Carlosha logo2.png"
-            alt="Carlosha Logo"
-            style={styles.logo}
-          />
-        </div>
+        <img
+          src="/assets/Carlosha logo2.png"
+          alt="Carlosha Logo"
+          style={styles.logo}
+        />
 
-        {/* NAVIGATION */}
-        <nav>
-          <ul style={styles.navList}>
-            {navItems.map((item, index) => (
-              <li key={index}>
-                <a
-                  href={item.link}
-                  style={{
-                    ...styles.navLink,
-                    color: hoverLink === index ? "#7bfffd" : "white",
-                  }}
-                  onMouseEnter={() => setHoverLink(index)}
-                  onMouseLeave={() => setHoverLink(null)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {!isMobile && (
+          <>
+            <nav>
+              <ul style={styles.navList}>
+                {navItems.map((item, index) => (
+                  <li key={index}>
+                    <a
+                      href={item.link}
+                      style={{
+                        ...styles.navLink,
+                        color:
+                          window.location.hash === item.link
+                            ? "#7bfffd"
+                            : "white",
+                      }}
+                      onMouseEnter={(e) => (e.target.style.color = "#7bfffd")}
+                      onMouseLeave={(e) => (e.target.style.color = "white")}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-        {/* CTA BUTTON */}
-        <a
-          href="#contact"
-          style={{
-            ...styles.button,
-            background: hoverBtn ? "#0056b3" : "#007BFF",
-            transform: hoverBtn ? "scale(1.05)" : "scale(1)",
-          }}
-          onMouseEnter={() => setHoverBtn(true)}
-          onMouseLeave={() => setHoverBtn(false)}
-        >
-          Get in touch
-        </a>
+            <a href="#contact" style={styles.button}>
+              Get in touch
+            </a>
+          </>
+        )}
+
+        {isMobile && (
+          <button onClick={() => setIsOpen(!isOpen)} style={styles.toggleBtn}>
+            {isOpen ? <X size={32} /> : <Menu size={32} />}
+          </button>
+        )}
       </header>
+
+      {isMobile && isOpen && (
+        <div style={styles.mobileMenu}>
+          {navItems.map((item, index) => (
+            <a
+              key={index}
+              href={item.link}
+              style={styles.mobileLink}
+              onClick={() => setIsOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            style={styles.mobileButton}
+            onClick={() => setIsOpen(false)}
+          >
+            Get in touch
+          </a>
+        </div>
+      )}
     </>
   );
 };
 
 export default Header;
 
-/* INLINE STYLES */
+// Styles
 const styles = {
   header: {
     display: "flex",
@@ -105,6 +108,12 @@ const styles = {
     top: 0,
     zIndex: 1000,
     height: "110px",
+    flexWrap: "wrap", // ✅ prevent header wrapping
+  },
+
+  logo: {
+    height: "80px",
+    flexShrink: 0,
   },
 
   navList: {
@@ -113,13 +122,15 @@ const styles = {
     gap: "22px",
     margin: 0,
     padding: 0,
+    flexWrap: "wrap", // ✅ wrap links if needed
   },
 
   navLink: {
     textDecoration: "none",
-    fontSize: "1.2rem",
+    fontSize: "1.1rem", // slightly smaller to avoid wrapping
     fontWeight: 600,
-    transition: "0.3s",
+    color: "white",
+    transition: "color 0.3s",
   },
 
   button: {
@@ -127,17 +138,58 @@ const styles = {
     padding: "12px 24px",
     borderRadius: "6px",
     textDecoration: "none",
-    fontSize: "1.1rem",
+    fontSize: "1rem",
     fontWeight: 600,
-    transition: "0.3s",
+    background: "#007BFF",
+    flexShrink: 0,
   },
 
-  logo: {
-    height: "100px",
-    width: "auto",
+  toggleBtn: {
+    background: "none",
+    border: "none",
+    color: "white",
     cursor: "pointer",
-    display: "block",
-    marginTop: "-10px",
-    marginBottom: "-10px",
+  },
+
+  mobileMenu: {
+    position: "fixed",
+    top: "110px",
+    left: 0,
+    width: "100%",
+    background: "#001f3f",
+    display: "flex",
+    flexDirection: "column",
+    padding: "20px",
+    gap: "18px",
+    zIndex: 999,
+  },
+
+  mobileLink: {
+    color: "white",
+    textDecoration: "none",
+    fontSize: "1.3rem",
+    fontWeight: 600,
+    padding: "10px",
+    borderRadius: "6px",
+    transition: "background 0.3s",
+    // ✅ light blue hover effect
+    ":hover": {
+      background: "#7bfffd33",
+      color: "#007BFF",
+    },
+  },
+
+  mobileButton: {
+    background: "#007BFF",
+    color: "white",
+    padding: "14px",
+    textAlign: "center",
+    borderRadius: "6px",
+    textDecoration: "none",
+    fontWeight: 600,
+    transition: "background 0.3s",
+    ":hover": {
+      background: "#0056b3",
+    },
   },
 };

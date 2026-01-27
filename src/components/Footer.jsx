@@ -3,13 +3,11 @@ import React from "react";
 const Footer = () => {
   return (
     <>
-      {/* FOOTER CSS */}
-      <style>
-        {`
+      <style>{`
         footer {
           background: #111;
           color: #ccc;
-          padding: 15px 8%;
+          padding: 30px 8%;
           font-family: 'Poppins', sans-serif;
         }
 
@@ -17,9 +15,8 @@ const Footer = () => {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
-          text-align: center;
           flex-wrap: wrap;
-          gap: 30px;
+          gap: 40px;
         }
 
         /* Footer Logo */
@@ -32,20 +29,21 @@ const Footer = () => {
         }
 
         .footer-logo {
-          margin-left: 100px;
+          margin-left: 0; /* remove large left margin for better responsiveness */
         }
 
         /* Links */
         .footer-links {
           display: flex;
           gap: 18px;
+          flex-wrap: wrap;
         }
 
         .footer-links a {
           color: #ccc;
           text-decoration: none;
           font-size: 1rem;
-          transition: 0.3s;
+          transition: color 0.3s;
         }
 
         .footer-links a:hover {
@@ -53,15 +51,18 @@ const Footer = () => {
         }
 
         /* Contact Info */
+     
         .footer-info p {
-          margin: 4px 0;
+          margin: 6px 0;
           font-size: 1rem;
           display: flex;
           align-items: center;
+          flex-wrap: nowrap; /* important */
+          gap: 4px;
+          word-break: break-word;
         }
-
         .footer-info i {
-          margin-right: 6px;
+          margin-right: 0px;
           color: #00c6ff;
           font-size: 1rem;
         }
@@ -69,7 +70,7 @@ const Footer = () => {
         /* Socials */
         .footer-socials .follow-label {
           font-weight: bold;
-          margin-bottom: 6px;
+          margin-bottom: 8px;
           color: white;
           font-size: 1.2rem;
         }
@@ -82,7 +83,7 @@ const Footer = () => {
         .footer-socials .social-icons a {
           font-size: 1.6rem;
           color: #00c6ff;
-          transition: 0.3s;
+          transition: all 0.3s;
         }
 
         .footer-socials .social-icons a:hover {
@@ -90,39 +91,66 @@ const Footer = () => {
           transform: scale(1.15);
         }
 
-        /* Bottom */
+        /* Footer Bottom */
         .footer-bottom {
           text-align: center;
           font-size: 0.85rem;
           color: #777;
-          margin-top: 12px;
+          margin-top: 25px;
           width: 100%;
         }
 
         /* Responsive */
+        @media (max-width: 1024px) {
+          .footer-content {
+            gap: 30px;
+          }
+        }
+
         @media (max-width: 768px) {
           .footer-content {
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 15px;
-          }
-
-          .footer-logo {
-            margin-left: 0;
+            gap: 25px;
           }
 
           .footer-links {
-            flex-wrap: wrap;
             justify-content: center;
           }
 
           .footer-socials .social-icons {
             justify-content: center;
           }
+
+          .footer-info p {
+            justify-content: center;
+            flex-wrap: nowrap;
+          }
         }
-        `}
-      </style>
+
+        @media (max-width: 480px) {
+          footer {
+            padding: 25px 5%;
+          }
+
+          .footer-links a {
+            font-size: 0.95rem;
+          }
+
+          .footer-info p {
+            font-size: 0.95rem;
+          }
+
+          .footer-socials .follow-label {
+            font-size: 1.1rem;
+          }
+
+          .footer-socials .social-icons a {
+            font-size: 1.4rem;
+          }
+        }
+      `}</style>
 
       <footer>
         <div className="footer-content">

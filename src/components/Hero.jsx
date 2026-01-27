@@ -36,26 +36,42 @@ const Hero = () => {
     <>
       {/* KEYFRAMES + GLOBAL HERO CSS */}
       <style>
-        {`
-        @keyframes breezeSway {
-          0% { transform: perspective(1000px) scale(1); }
-          50% { transform: perspective(1000px) scale(1.06) translate(10px, -10px); }
-          100% { transform: perspective(1000px) scale(1); }
-        }
+  {`
+    @keyframes breezeSway {
+      0% { transform: perspective(1000px) scale(1); }
+      50% { transform: perspective(1000px) scale(1.06) translate(10px, -10px); }
+      100% { transform: perspective(1000px) scale(1); }
+    }
 
-        @keyframes gradientMove {
-          0% { background-position:0% 50%; }
-          50% { background-position:100% 50%; }
-          100% { background-position:0% 50%; }
-        }
+    @keyframes gradientMove {
+      0% { background-position:0% 50%; }
+      50% { background-position:100% 50%; }
+      100% { background-position:0% 50%; }
+    }
 
-        @keyframes floatBounce {
-          0% { transform: translateY(0); }
-          50% { transform: translateY(-25px); }
-          100% { transform: translateY(0); }
-        }
-        `}
-      </style>
+    @keyframes floatBounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* 📱 RESPONSIVE FIX */
+    @media (max-width: 768px) {
+      .typing-text {
+        white-space: normal;
+        font-size: 1.8rem;
+        line-height: 1.3;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .typing-text {
+        font-size: 1.4rem;
+      }
+    }
+  `}
+</style>
+
 
       <section style={styles.hero}>
         {/* HERO IMAGES */}
@@ -87,7 +103,12 @@ const Hero = () => {
 
         {/* HERO TEXT */}
         <div style={styles.heroOverlay}>
-          <h1 ref={typingRef} style={styles.typingText}></h1>
+        <h1
+  ref={typingRef}
+  className="typing-text"
+  style={styles.typingText}
+></h1>
+
           <p style={styles.subheading}>
             CREATIVE, RESPONSIVE, AND TAILORED SOLUTIONS TO GROW YOUR ONLINE PRESENCE.
           </p>
@@ -116,7 +137,7 @@ const logos = [
 const styles = {
   hero: {
     position: "relative",
-    height: "100vh",
+    height: "80vh",
     overflow: "hidden",
     display: "flex",
     justifyContent: "center",
@@ -181,7 +202,7 @@ const styles = {
     fontFamily: "Poppins, sans-serif",
     color: "#ABDCF2",
     textShadow: "2px 2px 12px rgba(0,0,0,0.7)",
-    whiteSpace: "nowrap",        // ✅ prevent line break
+        // ✅ prevent line break
     overflow: "hidden", 
   
   },

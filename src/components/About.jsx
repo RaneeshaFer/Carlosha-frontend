@@ -77,6 +77,7 @@ const About = () => {
         .about > p {
           max-width: 900px;
           font-size: 1.1rem;
+          font-weight: 500;
           margin: 40px auto;
           line-height: 1.9;
           color: #001f3f;
